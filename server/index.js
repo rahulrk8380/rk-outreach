@@ -26,6 +26,7 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
   const httpServer = http.createServer(app);
 
   const io = new SocketIOServer(httpServer, {

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: reachflow
+    name: rk-outreach
     runtime: node
     plan: free
     buildCommand: npm install && npm run build
