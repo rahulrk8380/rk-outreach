@@ -23,6 +23,7 @@ import './db.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 export function createApp() {
   const app = express();
@@ -42,6 +43,20 @@ export function createApp() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'RK OUTREACH', timestamp: new Date().toISOString() });
+  });
+
+  app.get(['/privacy', '/privacy.html'], (_req, res, next) => {
+    const distPrivacy = path.join(DIST_DIR, 'privacy.html');
+    const publicPrivacy = path.join(PUBLIC_DIR, 'privacy.html');
+    const target = fs.existsSync(distPrivacy)
+      ? distPrivacy
+      : fs.existsSync(publicPrivacy)
+        ? publicPrivacy
+        : null;
+    if (target) {
+      return res.sendFile(target);
+    }
+    return next();
   });
 
   app.use('/api/auth', authRoutes);

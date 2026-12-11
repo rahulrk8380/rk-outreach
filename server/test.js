@@ -44,11 +44,16 @@ async function api(pathname, options = {}) {
 }
 
 try {
-  // 1. Health check
+  // 1. Health check & public Privacy Policy
   const health = await api('/api/health');
   assert.equal(health.status, 200);
   assert.equal(health.data.status, 'ok');
   assert.equal(health.data.service, 'RK OUTREACH');
+
+  const privacyRes = await fetch(`${baseUrl}/privacy`);
+  assert.equal(privacyRes.status, 200);
+  const privacyHtml = await privacyRes.text();
+  assert.ok(privacyHtml.includes('Privacy Policy') && privacyHtml.includes('RK'));
 
   // 2. Auth guard
   const unauth = await api('/api/leads/stats');
