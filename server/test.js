@@ -394,6 +394,117 @@ try {
   assert.equal(unschedRes.status, 200);
   assert.equal(unschedRes.data.unscheduled, 1);
 
+  // 13. LinkedIn Bulk Connection Campaign Flow (Excel validation, dedup, start/pause/resume/resolve, Excel report)
+  const liWb = XLSX.utils.book_new();
+  const liWs = XLSX.utils.json_to_sheet([
+    {
+      'Prospect Name': 'Ananya Rao',
+      'Company Name': 'NovaSaaS',
+      'Job Title': 'Head of Sales',
+      'LinkedIn Profile URL': 'https://www.linkedin.com/in/ananya-rao-nova',
+    },
+    {
+      'Prospect Name': 'Vikram Singh',
+      'Company Name': 'FinEdge',
+      'Job Title': 'VP Operations',
+      'LinkedIn Profile URL': 'linkedin.com/in/vikram-singh-finedge/',
+    },
+    {
+      'Prospect Name': 'Ananya Duplicate',
+      'Company Name': 'NovaSaaS',
+      'Job Title': 'Head of Sales',
+      'LinkedIn Profile URL': 'https://linkedin.com/in/ananya-rao-nova/',
+    },
+    {
+      'Prospect Name': 'Bad Url Lead',
+      'Company Name': 'Broken Co',
+      'Job Title': 'CEO',
+      'LinkedIn Profile URL': 'https://example.com/not-linkedin',
+    },
+  ]);
+  XLSX.utils.book_append_sheet(liWb, liWs, 'Prospects');
+  const liBuf = XLSX.write(liWb, { type: 'buffer', bookType: 'xlsx' });
+  const liFd = new FormData();
+  liFd.append('file', new Blob([liBuf]), 'linkedin-prospects.xlsx');
+
+  const liPreview = await api('/api/linkedin-campaigns/preview-upload', {
+    method: 'POST',
+    body: liFd,
+  });
+  assert.equal(liPreview.status, 200);
+  assert.equal(liPreview.data.totalRows, 4);
+  assert.equal(liPreview.data.eligibleCount, 2);
+  assert.equal(liPreview.data.duplicateCount, 1);
+  assert.equal(liPreview.data.invalidCount, 1);
+
+  const liCamp = await api('/api/linkedin-campaigns', {
+    method: 'POST',
+    body: JSON.stringify({
+      name: 'Q2 LinkedIn Sprint',
+      templateBody: 'Hi {{first_name}}, saw your role as {{job_title}} at {{company}}!',
+      prospects: liPreview.data.prospects,
+    }),
+  });
+  assert.equal(liCamp.status, 201);
+  const campId = liCamp.data.campaign.id;
+  assert.equal(liCamp.data.campaign.stats.total, 4);
+  assert.equal(liCamp.data.campaign.stats.failedSkipped, 2);
+  assert.equal(liCamp.data.campaign.stats.pending, 2);
+
+  // Start campaign -> first Pending item becomes Processing
+  const liStart = await api(`/api/linkedin-campaigns/${campId}/control`, {
+    method: 'POST',
+    body: JSON.stringify({ action: 'start' }),
+  });
+  assert.equal(liStart.status, 200);
+  assert.equal(liStart.data.campaign.status, 'running');
+  const firstProc = liStart.data.items.find((i) => i.status === 'Processing');
+  assert.ok(firstProc);
+  assert.equal(firstProc.prospect_name, 'Ananya Rao');
+  assert.equal(firstProc.personalized_note, 'Hi Ananya, saw your role as Head of Sales at NovaSaaS!');
+
+  // Pause & Resume
+  const liPause = await api(`/api/linkedin-campaigns/${campId}/control`, {
+    method: 'POST',
+    body: JSON.stringify({ action: 'pause' }),
+  });
+  assert.equal(liPause.data.campaign.status, 'paused');
+
+  const liResume = await api(`/api/linkedin-campaigns/${campId}/control`, {
+    method: 'POST',
+    body: JSON.stringify({ action: 'resume' }),
+  });
+  assert.equal(liResume.data.campaign.status, 'running');
+
+  // Resolve 1st as Sent -> auto-advances 2nd Pending to Processing
+  const liRes1 = await api(`/api/linkedin-campaigns/${campId}/items/${firstProc.id}/resolve`, {
+    method: 'POST',
+    body: JSON.stringify({ status: 'Sent' }),
+  });
+  assert.equal(liRes1.status, 200);
+  assert.equal(liRes1.data.campaign.stats.sent, 1);
+  const secondProc = liRes1.data.items.find((i) => i.status === 'Processing');
+  assert.ok(secondProc);
+  assert.equal(secondProc.prospect_name, 'Vikram Singh');
+
+  // Resolve 2nd as Already connected -> completes campaign
+  const liRes2 = await api(`/api/linkedin-campaigns/${campId}/items/${secondProc.id}/resolve`, {
+    method: 'POST',
+    body: JSON.stringify({ status: 'Already connected' }),
+  });
+  assert.equal(liRes2.status, 200);
+  assert.equal(liRes2.data.campaign.status, 'completed');
+  assert.equal(liRes2.data.campaign.stats.alreadyConnected, 1);
+  assert.equal(liRes2.data.campaign.stats.processed, 4);
+
+  // Export Campaign Results Excel
+  const liExpRes = await fetch(`${baseUrl}/api/linkedin-campaigns/${campId}/export`, {
+    headers: { Cookie: cookie },
+  });
+  assert.equal(liExpRes.status, 200);
+  const liExpWb = XLSX.read(Buffer.from(await liExpRes.arrayBuffer()), { type: 'buffer' });
+  assert.deepEqual(liExpWb.SheetNames, ['Summary', 'Campaign Results']);
+
   console.log('ALL RK OUTREACH BACKEND TESTS PASSED');
 } finally {
   server.close();

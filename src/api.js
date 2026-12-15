@@ -134,4 +134,31 @@ export const api = {
     request('/api/whatsapp/check-numbers', { method: 'POST', body: JSON.stringify({ leadIds }) }),
   sendWhatsAppTest: (body) =>
     request('/api/whatsapp/send-test', { method: 'POST', body: JSON.stringify(body) }),
+
+  // LinkedIn Bulk Connection Campaigns
+  getLinkedInCampaigns: () => request('/api/linkedin-campaigns'),
+  getLinkedInCampaign: (id) => request(`/api/linkedin-campaigns/${id}`),
+  previewLinkedInCampaignUpload: (file) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    return request('/api/linkedin-campaigns/preview-upload', { method: 'POST', body: fd });
+  },
+  createLinkedInCampaign: (body) =>
+    request('/api/linkedin-campaigns', { method: 'POST', body: JSON.stringify(body) }),
+  controlLinkedInCampaign: (id, action) =>
+    request(`/api/linkedin-campaigns/${id}/control`, {
+      method: 'POST',
+      body: JSON.stringify({ action }),
+    }),
+  resolveLinkedInCampaignItem: (campaignId, itemId, body) =>
+    request(`/api/linkedin-campaigns/${campaignId}/items/${itemId}/resolve`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  exportLinkedInCampaignExcel: async (id) => {
+    const res = await request(`/api/linkedin-campaigns/${id}/export`, { rawResponse: true });
+    return res.blob();
+  },
+  deleteLinkedInCampaign: (id) =>
+    request(`/api/linkedin-campaigns/${id}`, { method: 'DELETE' }),
 };

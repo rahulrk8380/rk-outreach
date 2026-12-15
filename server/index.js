@@ -5,7 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const envPath = path.resolve(process.cwd(), '.env');
-if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
+if (
+  process.env.REACHFLOW_FAST_TEST !== '1' &&
+  fs.existsSync(envPath) &&
+  typeof process.loadEnvFile === 'function'
+) {
   try {
     process.loadEnvFile(envPath);
   } catch {}
@@ -16,6 +20,7 @@ import leadsRoutes from './routes/leads.js';
 import messagesRoutes from './routes/messages.js';
 import settingsRoutes from './routes/settings.js';
 import whatsappRoutes from './routes/whatsapp.js';
+import linkedinCampaignsRoutes from './routes/linkedinCampaigns.js';
 import { attachSocketIO, restoreSavedWhatsAppSessions } from './whatsappManager.js';
 import { startScheduler } from './scheduler.js';
 import './db.js';
@@ -64,6 +69,7 @@ export function createApp() {
   app.use('/api/messages', messagesRoutes);
   app.use('/api/settings', settingsRoutes);
   app.use('/api/whatsapp', whatsappRoutes);
+  app.use('/api/linkedin-campaigns', linkedinCampaignsRoutes);
 
   // Error handler for multer & JSON errors
   app.use((err, _req, res, _next) => {

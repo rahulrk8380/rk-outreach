@@ -46,7 +46,7 @@ export function renderPersonalizedMessage(template, lead) {
   const firstName = (lead.first_name || '').trim() || (fullName ? fullName.split(/\s+/)[0] : 'there');
   const company = (lead.company || '').trim() || 'your team';
   const email = (lead.email || '').trim();
-  const designation = (lead.designation || '').trim() || 'leader';
+  const designation = (lead.designation || lead.job_title || '').trim() || 'leader';
   const country = (lead.country || '').trim();
   const state = (lead.state || '').trim();
 
@@ -55,6 +55,7 @@ export function renderPersonalizedMessage(template, lead) {
     .replace(/\{\{\s*first_name\s*\}\}/gi, firstName)
     .replace(/\{\{\s*company\s*\}\}/gi, company)
     .replace(/\{\{\s*designation\s*\}\}/gi, designation)
+    .replace(/\{\{\s*job_title\s*\}\}/gi, designation)
     .replace(/\{\{\s*country\s*\}\}/gi, country)
     .replace(/\{\{\s*state\s*\}\}/gi, state)
     .replace(/\{\{\s*email\s*\}\}/gi, email);
