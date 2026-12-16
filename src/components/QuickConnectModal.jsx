@@ -21,23 +21,23 @@ export function QrPreviewModal({ title, subtitle, targetUrl, onClose }) {
   if (!targetUrl) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+    <div className="fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4">
+      <div className="rk-modal-enter bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
         <div className="flex items-center justify-between text-left">
           <div>
-            <h3 className="text-base font-bold text-slate-900">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">{title}</h3>
+            {subtitle && <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 inline-flex items-center justify-center">
+        <div className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 inline-flex items-center justify-center">
           {dataUrl ? (
             <img src={dataUrl} alt="WhatsApp QR Code" className="w-56 h-56 rounded-lg" />
           ) : (
@@ -47,7 +47,7 @@ export function QrPreviewModal({ title, subtitle, targetUrl, onClose }) {
           )}
         </div>
 
-        <p className="text-xs text-slate-600 leading-relaxed">
+        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
           Point your phone camera at this QR code to open the pre-filled WhatsApp chat directly on
           your device.
         </p>
@@ -65,7 +65,7 @@ export function QrPreviewModal({ title, subtitle, targetUrl, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50"
+            className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
           >
             Close
           </button>

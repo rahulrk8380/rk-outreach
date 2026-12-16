@@ -196,7 +196,8 @@ export default function LinkedInCampaignRunner({ leads = [], onRefreshLeads, onT
       setActiveCampaign(res.campaign);
       setItems(res.items || []);
       await loadCampaignList(activeCampaign.id);
-      onToast(`Campaign ${action}ed.`, 'info');
+      const actionLabels = { start: 'started', pause: 'paused', resume: 'resumed', stop: 'stopped' };
+      onToast(`Campaign ${actionLabels[action] || action}.`, 'info');
     } catch (err) {
       onToast(err.message, 'error');
     } finally {

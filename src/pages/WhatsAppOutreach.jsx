@@ -429,7 +429,7 @@ export default function WhatsAppOutreach({
                             disabled={checkingNumbers}
                             onClick={() => handleCheckNumbers([lead.id])}
                             title="Check if this number is registered on WhatsApp"
-                            className="text-[10px] font-semibold text-indigo-600 hover:underline"
+                            className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                           >
                             Check
                           </button>
@@ -458,7 +458,7 @@ export default function WhatsAppOutreach({
                               })
                             }
                             title="Show scannable QR code for mobile WhatsApp"
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                           >
                             <QrCode className="w-3.5 h-3.5" />
                             QR
@@ -466,14 +466,14 @@ export default function WhatsAppOutreach({
                           <button
                             type="button"
                             onClick={() => handleQueueBatch([lead.id])}
-                            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+                            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60"
                           >
                             Queue
                           </button>
                           <select
                             value={lead.whatsapp_status}
                             onChange={(e) => handleStatusChange(lead, e.target.value)}
-                            className="text-[11px] font-semibold border border-slate-200 rounded-lg px-2 py-1.5 bg-white"
+                            className="text-[11px] font-semibold border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100"
                           >
                             <option value="Not Started">Not Started</option>
                             <option value="Pending">Pending</option>

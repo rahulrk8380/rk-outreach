@@ -382,8 +382,8 @@ export default function LeadsPage({
 
       {/* Bulk Action Bar */}
       {selectedIds.length > 0 && (
-        <div className="bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-indigo-900">
+        <div className="bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
             {selectedIds.length} lead(s) selected
           </span>
           <div className="flex items-center gap-2">
@@ -398,7 +398,7 @@ export default function LeadsPage({
             <button
               type="button"
               onClick={handleBulkDelete}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-rose-300 text-rose-700 hover:bg-rose-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Delete Selected
@@ -606,21 +606,21 @@ export default function LeadsPage({
 
       {/* Column Mapping Import Modal */}
       {uploadState && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl">
-            <div className="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4">
+          <div className="rk-modal-enter bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                   Confirm Column Mapping ({uploadState.totalRows} rows)
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   File: <span className="font-semibold">{uploadState.fileName}</span> • Auto-detected columns below
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setUploadState(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -645,13 +645,13 @@ export default function LeadsPage({
                   ['notes', 'Notes'],
                 ].map(([field, label]) => (
                   <div key={field}>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       {label}
                     </label>
                     <select
                       value={mapping[field] || ''}
                       onChange={(e) => setMapping({ ...mapping, [field]: e.target.value })}
-                      className="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 bg-white"
+                      className="w-full text-xs border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-2 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
                     >
                       <option value="">-- Not Mapped --</option>
                       {uploadState.headers.map((h) => (
@@ -665,7 +665,7 @@ export default function LeadsPage({
               </div>
 
               <div className="space-y-2">
-                <label className="flex items-center gap-2 text-xs font-medium text-emerald-900 bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                <label className="flex items-center gap-2 text-xs font-medium text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/50 p-3 rounded-xl border border-emerald-200 dark:border-emerald-900">
                   <input
                     type="checkbox"
                     checked={autoCheckWhatsApp}
@@ -675,7 +675,7 @@ export default function LeadsPage({
                   Automatically check WhatsApp accounts on upload (keeps Deliverable numbers Ready to send)
                 </label>
 
-                <label className="flex items-center gap-2 text-xs font-medium text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
                   <input
                     type="checkbox"
                     checked={defaultOptIn}
@@ -687,12 +687,12 @@ export default function LeadsPage({
               </div>
 
               <div>
-                <h3 className="text-xs font-bold uppercase text-slate-500 mb-2">
+                <h3 className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">
                   Preview (First {uploadState.previewRows.length} rows)
                 </h3>
-                <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-slate-50 border-b border-slate-200">
+                    <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                       <tr>
                         <th className="p-2">Name</th>
                         <th className="p-2">Company</th>
@@ -700,7 +700,7 @@ export default function LeadsPage({
                         <th className="p-2">LinkedIn</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
                       {uploadState.previewRows.map((r, idx) => (
                         <tr key={idx}>
                           <td className="p-2 font-medium">{r[mapping.name] || r[mapping.first_name] || '—'}</td>
@@ -715,11 +715,11 @@ export default function LeadsPage({
               </div>
             </div>
 
-            <div className="p-4 border-t border-slate-200 flex justify-end gap-2">
+            <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setUploadState(null)}
-                className="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
               >
                 Cancel
               </button>
@@ -738,19 +738,19 @@ export default function LeadsPage({
 
       {/* Duplicate Detection Modal */}
       {dupModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
-            <div className="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4">
+          <div className="rk-modal-enter bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Duplicate Lead Detection</h2>
-                <p className="text-xs text-slate-500">
-                  {dupModal.groups.length} duplicate group(s) detected across WhatsApp numbers & LinkedIn URLs.
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">Duplicate Lead Detection</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {dupModal.groups.length} duplicate group(s) detected across WhatsApp numbers &amp; LinkedIn URLs.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setDupModal(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -758,29 +758,34 @@ export default function LeadsPage({
 
             <div className="p-5 overflow-y-auto space-y-4">
               {dupModal.groups.length === 0 ? (
-                <div className="text-center py-8 text-slate-600">
+                <div className="text-center py-8 text-slate-600 dark:text-slate-300">
                   <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
                   <p className="font-semibold">No duplicate leads detected!</p>
                 </div>
               ) : (
                 dupModal.groups.map((grp, i) => (
-                  <div key={grp.groupId} className="border border-amber-200 bg-amber-50/40 rounded-xl p-3.5 space-y-2">
-                    <div className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
+                  <div
+                    key={grp.groupId}
+                    className="border border-amber-200 dark:border-amber-900/70 bg-amber-50/40 dark:bg-amber-950/30 rounded-xl p-3.5 space-y-2"
+                  >
+                    <div className="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
                       <AlertTriangle className="w-3.5 h-3.5" />
                       Duplicate Group #{i + 1} ({grp.records.length} matching records)
                     </div>
-                    <div className="divide-y divide-amber-200/70 bg-white rounded-lg border border-amber-200/70">
+                    <div className="divide-y divide-amber-200/70 dark:divide-amber-900/50 bg-white dark:bg-slate-900 rounded-lg border border-amber-200/70 dark:border-amber-900/50">
                       {grp.records.map((rec, idx) => (
                         <div key={rec.id} className="p-2.5 flex items-center justify-between gap-3 text-xs">
                           <div>
-                            <span className="font-bold text-slate-900">{rec.name}</span>{' '}
-                            <span className="text-slate-500">({rec.company || 'No company'})</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{rec.name}</span>{' '}
+                            <span className="text-slate-500 dark:text-slate-400">
+                              ({rec.company || 'No company'})
+                            </span>
                             {idx === 0 && (
-                              <span className="ml-2 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold text-[10px]">
+                              <span className="ml-2 px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-semibold text-[10px]">
                                 Primary
                               </span>
                             )}
-                            <p className="text-[11px] text-slate-500 mt-0.5">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                               WA: {rec.whatsapp_number || '—'} • LI: {rec.linkedin_url || '—'}
                             </p>
                           </div>
@@ -788,7 +793,7 @@ export default function LeadsPage({
                             <button
                               type="button"
                               onClick={() => handleDeleteDuplicateId(rec.id)}
-                              className="px-2.5 py-1 rounded-md border border-rose-200 text-rose-700 hover:bg-rose-50 font-semibold shrink-0"
+                              className="px-2.5 py-1 rounded-md border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 font-semibold shrink-0"
                             >
                               Remove
                             </button>
@@ -801,11 +806,11 @@ export default function LeadsPage({
               )}
             </div>
 
-            <div className="p-4 border-t border-slate-200 flex justify-between items-center">
+            <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
               <button
                 type="button"
                 onClick={() => setDupModal(null)}
-                className="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
               >
                 Close
               </button>
@@ -815,7 +820,7 @@ export default function LeadsPage({
                   onClick={handleAutoMergeDuplicates}
                   className="px-5 py-2 rounded-xl text-sm font-semibold bg-amber-600 text-white hover:bg-amber-700"
                 >
-                  Auto-Merge & Remove All Duplicates
+                  Auto-Merge &amp; Remove All Duplicates
                 </button>
               )}
             </div>

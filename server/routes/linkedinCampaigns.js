@@ -494,6 +494,7 @@ router.post('/:id/control', (req, res) => {
     db.prepare(
       `UPDATE linkedin_campaigns
        SET status = 'running',
+           completed_at = NULL,
            started_at = COALESCE(started_at, datetime('now')),
            updated_at = datetime('now')
        WHERE id = ?`
